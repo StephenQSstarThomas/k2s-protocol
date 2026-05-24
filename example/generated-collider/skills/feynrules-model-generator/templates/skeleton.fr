@@ -1,0 +1,65 @@
+(* ::Package:: *)
+
+(* ============================================================ *)
+(* TODO: Replace "MyBSMModel" with your model name              *)
+(* ============================================================ *)
+
+M$ModelName = "MyBSMModel";
+
+M$Information = {
+  Authors      -> {"TODO"},
+  Version      -> "1.0",
+  Date         -> "TODO: DD. MM. YYYY",
+  Institutions -> {"TODO"},
+  Emails       -> {"TODO"},
+  Description  -> "TODO: brief description of the BSM extension"
+};
+
+(* ============================================================ *)
+(* Index definitions                                            *)
+(* TODO: add the index ranges your fields need, e.g.            *)
+(*   IndexRange[Index[Generation]] = Range[3];                  *)
+(*   IndexStyle[Generation, f];                                 *)
+(* ============================================================ *)
+
+
+(* ============================================================ *)
+(* Particle classes                                             *)
+(* TODO: define each BSM particle. Example scalar below.        *)
+(* See references/feynrules_syntax.md (Particle classes).       *)
+(* ============================================================ *)
+
+M$ClassesDescription = {
+  S[100] == {
+    ClassName      -> H0,
+    SelfConjugate  -> True,
+    Mass           -> {MH0, 600},
+    Width          -> {WH0, 1},     (* WARNING: do NOT set Width -> 0 for a decaying particle *)
+    PDG            -> 9000001,
+    QuantumNumbers -> {Q -> 0}
+  }
+};
+
+(* ============================================================ *)
+(* Parameters                                                   *)
+(* TODO: declare new couplings as External with InteractionOrder*)
+(* See references/feynrules_syntax.md (Parameters).             *)
+(* ============================================================ *)
+
+M$Parameters = {
+  YLLe == {
+    ParameterType    -> External,
+    InteractionOrder -> {NP, 1},
+    BlockName        -> NPCOUP,
+    Value            -> 0.1
+  }
+};
+
+(* ============================================================ *)
+(* Lagrangian                                                   *)
+(* TODO: write each interaction term. Use ProjM/ProjP for P_L/P_R*)
+(* If the source has "+ h.c.": L := Ltmp + HC[Ltmp];            *)
+(* ============================================================ *)
+
+LNP := -1/Sqrt[2] * H0 * ( lbar[sp1, ii].l[sp2, jj] ) *
+  ( YLLe[ii, jj]*ProjM[sp1, sp2] );
